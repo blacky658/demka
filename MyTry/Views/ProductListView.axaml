@@ -1,0 +1,130 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MyTry.ViewModels"
+             x:Class="MyTry.Views.ProductListView"
+             x:DataType="vm:ProductListViewModel">
+
+	<DockPanel Margin="10">
+
+		<!-- Верхняя панель -->
+		<StackPanel DockPanel.Dock="Top"
+                    Spacing="10"
+                    Margin="0,0,0,10">
+
+			<!-- ===== CRUD (только Админ) ===== -->
+			<StackPanel Orientation="Horizontal"
+                        Spacing="10"
+                        IsVisible="{Binding CanEdit}">
+
+				<Button Content="Добавить"
+                        Command="{Binding AddProductCommand}"/>
+
+				<Button Content="Редактировать"
+                        Command="{Binding EditProductCommand}"/>
+
+				<Button Content="Удалить"
+                        Command="{Binding DeleteProductCommand}"/>
+
+			</StackPanel>
+
+			<!-- ===== Поиск и сортировка (Админ + Менеджер) ===== -->
+			<StackPanel Orientation="Horizontal"
+                        Spacing="10"
+                        IsVisible="{Binding CanManage}">
+
+				<TextBox Width="200"
+                         Watermark="Поиск..."
+                         Text="{Binding SearchText}"/>
+
+				<ComboBox Width="150"
+                          ItemsSource="{Binding SortOptions}"
+                          SelectedItem="{Binding SelectedSortOption}"/>
+
+				<Button Content="Сброс"
+                        Command="{Binding ResetFilterCommand}"/>
+
+			</StackPanel>
+
+		</StackPanel>
+
+		<!-- ===== Список товаров ===== -->
+		<ListBox ItemsSource="{Binding Products}"
+                 SelectedItem="{Binding SelectedProduct}">
+
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+
+					<Border BorderBrush="Black"
+                            BorderThickness="1"
+                            Margin="6"
+                            Padding="8">
+
+						<Grid ColumnDefinitions="140,*,120"
+                              VerticalAlignment="Center">
+
+							<!-- Фото -->
+							<Image Source="avares://MyTry/Assets/i.jpg"
+                                   Width="120"
+                                   Height="120"
+                                   Stretch="Uniform"
+                                   HorizontalAlignment="Center"/>
+
+							<!-- Информация -->
+							<StackPanel Grid.Column="1"
+                                        Margin="15,0"
+                                        Spacing="3">
+
+								<TextBlock FontWeight="Bold">
+									<Run Text="{Binding Category.Name}"/>
+									<Run Text=" | "/>
+									<Run Text="{Binding Discription}"/>
+								</TextBlock>
+
+								<TextBlock Text="{Binding Discription,
+                                                  StringFormat=Описание товара: {0}}"/>
+
+								<TextBlock Text="{Binding Creator.Name,
+                                                  StringFormat=Производитель: {0}}"/>
+
+								<TextBlock Text="{Binding Seller.Name,
+                                                  StringFormat=Поставщик: {0}}"/>
+
+								<TextBlock Text="{Binding Price,
+                                                  StringFormat=Цена: {0}}"/>
+
+								<TextBlock Text="{Binding UnitOfMeasurement,
+                                                  StringFormat=Единица измерения: {0}}"/>
+
+								<TextBlock Text="{Binding CountOnStorage,
+                                                  StringFormat=Количество на складе: {0}}"/>
+
+							</StackPanel>
+
+							<!-- Скидка -->
+							<StackPanel Grid.Column="2"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+
+								<TextBlock Text="Скидка"
+                                           HorizontalAlignment="Center"/>
+
+								<TextBlock Text="{Binding Discount}"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           Foreground="Red"
+                                           HorizontalAlignment="Center"/>
+
+							</StackPanel>
+
+						</Grid>
+
+					</Border>
+
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+
+		</ListBox>
+
+	</DockPanel>
+
+</UserControl>

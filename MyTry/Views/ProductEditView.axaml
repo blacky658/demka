@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MyTry.ViewModels"
+             x:Class="MyTry.Views.ProductEditView"
+             x:DataType="vm:ProductEditViewModel">
+
+	<ScrollViewer>
+		<StackPanel Margin="20" Spacing="10">
+
+			<TextBlock Text="Редактирование товара"
+                       FontSize="18"
+                       Margin="0,0,0,10"/>
+
+			<TextBlock Text="Описание"/>
+			<TextBox Text="{Binding Discription}"/>
+
+			<TextBlock Text="Цена"/>
+			<TextBox Text="{Binding Price}"/>
+
+			<TextBlock Text="Скидка"/>
+			<TextBox Text="{Binding Discount}"/>
+
+			<TextBlock Text="Количество на складе"/>
+			<TextBox Text="{Binding CountOnStorage}"/>
+
+			<TextBlock Text="Единица измерения"/>
+			<TextBox Text="{Binding UnitOfMeasurement}"/>
+
+			<TextBlock Text="Категория"/>
+			<ComboBox ItemsSource="{Binding Categories}"
+                      SelectedItem="{Binding SelectedCategory}">
+				<ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding Name}"/>
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox>
+
+			<TextBlock Text="Производитель"/>
+			<ComboBox ItemsSource="{Binding Creators}"
+                      SelectedItem="{Binding SelectedCreator}">
+				<ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding Name}"/>
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox>
+
+			<TextBlock Text="Продавец"/>
+			<ComboBox ItemsSource="{Binding Sellers}"
+                      SelectedItem="{Binding SelectedSeller}">
+				<ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding Name}"/>
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox>
+
+			<TextBlock Text="Тип обуви"/>
+			<ComboBox ItemsSource="{Binding BootTypes}"
+                      SelectedItem="{Binding SelectedBootType}">
+				<ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding Name}"/>
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox>
+
+			<StackPanel Orientation="Horizontal"
+                        Spacing="10"
+                        Margin="0,15,0,0">
+
+				<Button Content="Сохранить"
+                        Command="{Binding SaveCommand}"/>
+
+				<Button Content="Отмена"
+                        Command="{Binding CancelCommand}"/>
+
+			</StackPanel>
+
+		</StackPanel>
+	</ScrollViewer>
+
+</UserControl>

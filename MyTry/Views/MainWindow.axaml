@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MyTry.ViewModels"
+        xmlns:views="using:MyTry.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="MyTry.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="MyTry">
+
+	<Design.DataContext>
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+
+	<Window.DataTemplates>
+
+		<DataTemplate DataType="vm:LoginViewModel">
+			<views:LoginView/>
+		</DataTemplate>
+
+		<DataTemplate DataType="vm:ProductListViewModel">
+			<views:ProductListView/>
+		</DataTemplate>
+
+		<DataTemplate DataType="vm:ProductEditViewModel">
+			<views:ProductEditView/>
+		</DataTemplate>
+
+	</Window.DataTemplates>
+
+	<ContentControl Content="{Binding PageSwitcher}"/>
+
+</Window>
